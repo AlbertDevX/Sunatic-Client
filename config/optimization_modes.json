@@ -1,0 +1,83 @@
+{
+  "basic_optimization": {
+    "name": "Basic Optimization",
+    "description": "Optimización ligera para juego casual",
+    "ram_allocation": 2048,
+    "jvm_args": [
+      "-XX:+UseG1GC",
+      "-XX:MaxGCPauseMillis=200",
+      "-XX:+ParallelRefProcEnabled"
+    ],
+    "render_distance": 8,
+    "fps_limit": 60,
+    "graphics": "fast",
+    "clouds": false,
+    "particles": "reduced"
+  },
+  "performance": {
+    "name": "Performance",
+    "description": "Balance entre rendimiento y calidad visual",
+    "ram_allocation": 3072,
+    "jvm_args": [
+      "-XX:+UseG1GC",
+      "-XX:MaxGCPauseMillis=150",
+      "-XX:+ParallelRefProcEnabled",
+      "-XX:+DisableExplicitGC"
+    ],
+    "render_distance": 12,
+    "fps_limit": 120,
+    "graphics": "balanced",
+    "clouds": true,
+    "particles": "normal"
+  },
+  "medium": {
+    "name": "Medium",
+    "description": "Optimización avanzada para PvP",
+    "ram_allocation": 4096,
+    "jvm_args": [
+      "-XX:+UseG1GC",
+      "-XX:MaxGCPauseMillis=100",
+      "-XX:+ParallelRefProcEnabled",
+      "-XX:+DisableExplicitGC",
+      "-XX:SurvivorRatio=8",
+      "-XX:ConcGCThreads=2"
+    ],
+    "render_distance": 16,
+    "fps_limit": 144,
+    "graphics": "fast",
+    "clouds": false,
+    "particles": "minimal",
+    "pvp_optimizations": true
+  },
+  "extreme": {
+    "name": "Extreme",
+    "description": "Máximo rendimiento con configuración agresiva",
+    "ram_allocation": 6144,
+    "jvm_args": [
+      "-XX:+UseG1GC",
+      "-XX:MaxGCPauseMillis=50",
+      "-XX:+ParallelRefProcEnabled",
+      "-XX:+DisableExplicitGC",
+      "-XX:SurvivorRatio=8",
+      "-XX:ConcGCThreads=4",
+      "-XX:G1NewSizePercent=20",
+      "-XX:G1ReservePercent=20",
+      "-XX:G1HeapWastePercent=5",
+      "-XX:G1MixedGCCountTarget=4",
+      "-XX:InitiatingHeapOccupancyPercent=15",
+      "-XX:G1MixedGCLiveThresholdPercent=90",
+      "-XX:G1RSetUpdatingPauseTimePercent=5",
+      "-XX:MaxTenuringThreshold=1",
+      "-XX:+AlwaysPreTouch",
+      "-Djava.awt.headless=false"
+    ],
+    "render_distance": 8,
+    "fps_limit": 9999,
+    "graphics": "minimum",
+    "clouds": false,
+    "particles": "none",
+    "pvp_optimizations": true,
+    "aggressive_gc": true,
+    "thread_priority": "high"
+  }
+}
